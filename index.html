@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>隠れ性癖診断 | Inner Personality</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- トップ画面 -->
+    <section id="screen-start" class="screen active">
+      <h1 class="title">隠れ性癖診断</h1>
+      <p class="subtitle">日常の選択が、あなたの隠れた欲望を映し出す。</p>
+      <p class="note">全 <span id="total-count"></span> 問・所要時間 約3分</p>
+      <button class="btn-primary" id="btn-start">診断スタート</button>
+    </section>
+
+    <!-- 質問画面 -->
+    <section id="screen-quiz" class="screen">
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <p class="question-count" id="question-count"></p>
+      <p class="question-text" id="question-text"></p>
+      <div class="choices" id="choices"></div>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="screen-result" class="screen">
+
+      <div class="result-header">
+        <p class="result-label">あなたの隠れ性癖タイプは</p>
+        <h2 class="result-type" id="result-type"></h2>
+        <p class="result-catch" id="result-catch"></p>
+      </div>
+
+      <div class="result-card">
+        <p class="card-title">心理プロフィール</p>
+        <p class="result-desc" id="result-desc"></p>
+      </div>
+
+      <div class="result-tags" id="result-tags"></div>
+
+      <div class="result-card">
+        <p class="card-title">相性診断</p>
+        <div class="compat-item best">
+          <span class="compat-badge">💜 最高相性</span>
+          <p class="compat-type" id="compat-best-type"></p>
+          <p class="compat-reason" id="compat-best-reason"></p>
+        </div>
+        <div class="compat-item danger">
+          <span class="compat-badge">🔥 危険な相性</span>
+          <p class="compat-type" id="compat-danger-type"></p>
+          <p class="compat-reason" id="compat-danger-reason"></p>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="btn-share">結果をシェアする</button>
+      <button class="btn-secondary" id="btn-retry">もう一度診断する</button>
+
+    </section>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Inner Personality</p>
+  </footer>
+
+  <script src="js/quiz.js"></script>
+</body>
+</html>
