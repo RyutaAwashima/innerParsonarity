@@ -147,7 +147,8 @@ const questions = [
 const resultTypes = [
   {
     id: "empress",
-    label: "執着の女帝",
+    label: "クモ",
+    sprite: "assets/characters/empress.png",
     catch: "愛しながら、飲み込む",
     axes: { A: "Dom", B: "Emo", C: "Mer" },
     desc: "愛情の深さと支配欲が表裏一体。相手を心から愛しているからこそ、全てを掌握したくなる。執着を「愛」と呼び、相手の全てを知り尽くして初めて安心できる。その熱量は異常なほど激しく、気づけば相手を完全に包囲している。",
@@ -159,7 +160,8 @@ const resultTypes = [
   },
   {
     id: "magician",
-    label: "冷淡な魔術師",
+    label: "ヘビ",
+    sprite: "assets/characters/magician.png",
     catch: "距離から、糸を引く",
     axes: { A: "Dom", B: "Emo", C: "Ind" },
     desc: "感情で動きながら、決して手の内を明かさない。相手を理解し尽くしてから動く慎重さと、適度な距離から静かに操る技術を持つ。冷たく見えるが、内心は誰よりも燃えている。その謎めいた磁力が、相手を引き寄せ続ける。",
@@ -171,7 +173,8 @@ const resultTypes = [
   },
   {
     id: "force",
-    label: "淫靡な力（フォルス）",
+    label: "クロヒョウ",
+    sprite: "assets/characters/force.png",
     catch: "感覚で征服し、溶ける",
     axes: { A: "Dom", B: "Sen", C: "Mer" },
     desc: "感覚的な支配欲と、相手と溶け合いたい融合願望が同居する矛盾した欲求。圧倒的な存在感で相手を引き込みながら、その感覚の渦の中に自分も溶け込んでいく。征服しながら、されている。その逆説こそが快楽の核心。",
@@ -183,7 +186,8 @@ const resultTypes = [
   },
   {
     id: "chariot",
-    label: "奔放な戦車",
+    label: "ウマ",
+    sprite: "assets/characters/chariot.png",
     catch: "欲望のまま、疾走する",
     axes: { A: "Dom", B: "Sen", C: "Ind" },
     desc: "ルールも束縛も意に介さない。感覚に従い、欲望の赴くままに動く。誰にも縛られず、しかし確かに誰かを引きつける磁力を持つ。自由であることが最大の武器であり、最も危険な誘惑でもある。",
@@ -195,7 +199,8 @@ const resultTypes = [
   },
   {
     id: "lover",
-    label: "溺れる恋人",
+    label: "イルカ",
+    sprite: "assets/characters/lover.png",
     catch: "感情の渦に、全てを委ねる",
     axes: { A: "Sub", B: "Emo", C: "Mer" },
     desc: "愛することに全力投球。相手の感情を自分のものとして受け取り、共に溺れることに喜びを感じる。深みにはまることを恐れず、むしろ求めている。その純粋な没入感は誰をも惹きつけるが、自分が消えそうになることもある。",
@@ -207,7 +212,8 @@ const resultTypes = [
   },
   {
     id: "moon",
-    label: "秘匿の月",
+    label: "フクロウ",
+    sprite: "assets/characters/moon.png",
     catch: "陰から、ひそかに崇拝する",
     axes: { A: "Sub", B: "Emo", C: "Ind" },
     desc: "誰よりも深く感じるが、それを見せない。距離を置きながら相手を観察し、心の中で密かに崇め続ける。表面上は淡白でも、内側では誰も知らない感情の嵐が吹いている。その静けさの裏に、燃え尽きそうな熱がある。",
@@ -219,7 +225,8 @@ const resultTypes = [
   },
   {
     id: "devil",
-    label: "陶酔の悪魔",
+    label: "キツネ",
+    sprite: "assets/characters/devil.png",
     catch: "快楽に溶け、消えていく",
     axes: { A: "Sub", B: "Sen", C: "Mer" },
     desc: "感覚的な快楽の中に自分を失うことへの抵抗がない。相手と溶け合いながら刺激の波に身を任せ、「自分」の輪郭が曖昧になるほど没入することに恐怖より快楽を見出す。境界のなさが、最も深い喜びになる。",
@@ -231,7 +238,8 @@ const resultTypes = [
   },
   {
     id: "fool",
-    label: "漂流の愚者",
+    label: "クラゲ",
+    sprite: "assets/characters/fool.png",
     catch: "刺激を追い、さまよい続ける",
     axes: { A: "Sub", B: "Sen", C: "Ind" },
     desc: "特定の誰かに縛られることなく、常に新しい刺激と感覚を求めて動き続ける。自由に見えるが、実は「完全に安心できる場所」を求めて漂っている。その放浪の中に、本物の孤独が隠れている。",
@@ -270,6 +278,7 @@ const questionCountEl      = document.getElementById("question-count");
 const questionTextEl       = document.getElementById("question-text");
 const choicesEl            = document.getElementById("choices");
 
+const resultSpriteEl       = document.getElementById("result-sprite");
 const resultTypeEl         = document.getElementById("result-type");
 const resultCatchEl        = document.getElementById("result-catch");
 const resultDescEl         = document.getElementById("result-desc");
@@ -333,6 +342,8 @@ function selectChoice(choiceScores) {
 function showResult() {
   currentResult = determineType(scores);
 
+  resultSpriteEl.src = currentResult.sprite;
+  resultSpriteEl.alt = currentResult.label;
   resultTypeEl.textContent  = currentResult.label;
   resultCatchEl.textContent = `"${currentResult.catch}"`;
   resultDescEl.textContent  = currentResult.desc;

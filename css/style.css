@@ -217,6 +217,16 @@ body {
   margin-top: 6px;
 }
 
+/* ===== Result Sprite ===== */
+.result-sprite {
+  display: block;
+  width: 200px;
+  max-width: 60vw;
+  margin: 0 auto 16px;
+  border-radius: var(--radius);
+  object-fit: contain;
+}
+
 /* ===== Result Card ===== */
 .result-card {
   background: var(--surface);
