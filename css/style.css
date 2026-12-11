@@ -5,6 +5,10 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 :root {
   --bg:        #0f0f1a;
   --surface:   #1a1a2e;
@@ -103,6 +107,169 @@ body {
 .btn-secondary:hover {
   opacity: 0.85;
   transform: translateY(-2px);
+}
+
+.btn-story {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 2px solid #f15bb5;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #24182f, #20162b);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.btn-story:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.btn-story strong,
+.btn-story small {
+  display: block;
+}
+
+.btn-story strong {
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+.btn-story small {
+  color: var(--text-mute);
+  font-size: 0.78rem;
+}
+
+.story-badge {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: var(--accent2);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 5px 8px;
+  letter-spacing: 0.08em;
+}
+
+/* ===== Story ===== */
+.story-kicker {
+  color: var(--accent2);
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+
+.story-title {
+  font-size: 1.7rem;
+  margin-bottom: 12px;
+}
+
+.story-intro {
+  color: var(--text-mute);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.story-body {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 24px;
+  line-height: 1.9;
+}
+
+.story-body p + p {
+  margin-top: 1.2em;
+}
+
+.story-reread {
+  margin-top: 24px;
+}
+
+.story-undo {
+  margin-top: 4px;
+}
+
+.story-rank-progress {
+  list-style: none;
+  color: var(--text-mute);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+.story-result-ranking {
+  list-style: none;
+  counter-reset: story-rank;
+}
+
+.story-result-ranking li {
+  display: grid;
+  gap: 4px;
+  padding: 12px 0;
+  border-bottom: 1px solid #343449;
+}
+
+.story-result-ranking li:last-child {
+  border-bottom: 0;
+}
+
+.story-result-ranking strong {
+  color: var(--text);
+}
+
+.story-result-ranking span,
+.story-result-ranking small {
+  color: var(--text-mute);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.story-group-scores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 12px;
+}
+
+.story-group-score {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #22223a;
+  font-size: 0.82rem;
+}
+
+.story-group-score span {
+  color: var(--text-mute);
+}
+
+.story-group-result {
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.story-score-note {
+  color: var(--text-mute);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.story-everyday {
+  border-top: 1px solid #343449;
+  margin-top: 20px;
+  padding-top: 16px;
+}
+
+.story-everyday p + p {
+  margin-top: 10px;
+  line-height: 1.7;
 }
 
 /* ===== Progress Bar ===== */

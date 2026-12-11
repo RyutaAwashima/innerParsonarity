@@ -254,6 +254,127 @@ const resultTypes = [
 // typeId -> type オブジェクトのマップ
 const typeMap = Object.fromEntries(resultTypes.map((t) => [t.id, t]));
 
+// ===== 物語から見る価値観テスト =====
+const storyCharacters = [
+  {
+    id: "al",
+    name: "アル",
+    role: "警備隊長",
+    summary: "王都から届いた命令に従って村側の橋を閉じ、隊長の地位にとどまった。",
+    valueId: "order",
+    valueLabel: "秩序と安全",
+    valueDescription: "決まりや仕組みを通じて、人々の暮らしを守ること。",
+    everydayLabel: "家族と安心して過ごす日常",
+    everydayPrompt: "家庭や友人との間で、安心して一緒に過ごせる時間や、互いに守る約束を大切にしていませんか？",
+    group: "standing",
+  },
+  {
+    id: "rina",
+    name: "リナ",
+    role: "村の代表",
+    summary: "別の進め方を提案されたが、自分の計画を変えず、代表を続けた。",
+    valueId: "freedom",
+    valueLabel: "自由と変革",
+    valueDescription: "一人ひとりが選び、古い仕組みを変えられること。",
+    everydayLabel: "自分の道を自分で選ぶ",
+    everydayPrompt: "家族や友人の集まりでも、周囲に合わせるだけでなく、自分で選ぶ余地を大切にしていませんか？",
+    group: "standing",
+  },
+  {
+    id: "mio",
+    name: "ミオ",
+    role: "旅の医師",
+    summary: "身分で分けずにけが人を治療し、王立診療所の任命を失った。",
+    valueId: "care",
+    valueLabel: "共感と救護",
+    valueDescription: "目の前の人の痛みに気づき、必要な手を差し伸べること。",
+    everydayLabel: "愛情を示し、そばで支える親密さ",
+    everydayPrompt: "親しい人に気を配り、愛情を示し合ったり、そばで支え合ったりすることを重視していませんか？",
+    group: "values",
+  },
+  {
+    id: "teo",
+    name: "テオ",
+    role: "王宮の記録官",
+    summary: "水路の危険を記した報告書を封印文書庫に戻し、記録官を続けた。",
+    valueId: "truth",
+    valueLabel: "真実と透明性",
+    valueDescription: "大切な事実を隠さず、判断の材料を共有すること。",
+    everydayLabel: "正直に話せる関係",
+    everydayPrompt: "家族や友人とは、気まずくても正直に話し、隠し事の少ない関係でいたいと思いませんか？",
+    group: "standing",
+  },
+  {
+    id: "sera",
+    name: "セラ",
+    role: "交易商",
+    summary: "運賃を払えない家族を荷車に乗せ、隊商組合の許可を失った。",
+    valueId: "reciprocity",
+    valueLabel: "約束と互恵",
+    valueDescription: "互いの約束を守り、受けたものを分かち合うこと。",
+    everydayLabel: "約束を守り、持ちつ持たれつ",
+    everydayPrompt: "親しい間柄でも、約束を守ることや、助け合いのバランスを大切にしていませんか？",
+    group: "values",
+  },
+  {
+    id: "knox",
+    name: "ノックス",
+    role: "王子",
+    summary: "緊急時の決定を集会に委ね、単独の指揮権を失った。",
+    valueId: "consensus",
+    valueLabel: "合意と参加",
+    valueDescription: "影響を受ける人々が決定に参加し、声を反映できること。",
+    everydayLabel: "皆の声を聞いて、一緒に決める",
+    everydayPrompt: "家庭や友人のことを決めるとき、自分の意見も聞いてもらい、皆で決めることを望みませんか？",
+    group: "values",
+  },
+];
+
+const storyTypes = [
+  {
+    id: "order",
+    label: "秩序を支える守護者",
+    catch: "確かな仕組みで、人々を守る",
+    desc: "決まりや仕組みを通じて、人々の暮らしを守る価値観に共感する傾向があります。",
+    tags: ["#秩序", "#安全", "#責任", "#安定"],
+  },
+  {
+    id: "freedom",
+    label: "変化を起こす開拓者",
+    catch: "選ぶ自由から、新しい道をひらく",
+    desc: "一人ひとりが選び、古い仕組みを変えられる価値観に共感する傾向があります。",
+    tags: ["#自由", "#変革", "#自立", "#挑戦"],
+  },
+  {
+    id: "care",
+    label: "痛みに寄り添う救護者",
+    catch: "目の前の一人を、置き去りにしない",
+    desc: "目の前の人の痛みに気づき、必要な手を差し伸べる価値観に共感する傾向があります。",
+    tags: ["#共感", "#救護", "#思いやり", "#人情"],
+  },
+  {
+    id: "truth",
+    label: "事実を明かす記録者",
+    catch: "判断の前に、知る権利を守る",
+    desc: "大切な事実を隠さず、判断の材料を共有する価値観に共感する傾向があります。",
+    tags: ["#真実", "#透明性", "#説明責任", "#公正"],
+  },
+  {
+    id: "reciprocity",
+    label: "約束をつなぐ交易人",
+    catch: "損得を越えて、信頼を返す",
+    desc: "互いの約束を守り、受けたものを分かち合う価値観に共感する傾向があります。",
+    tags: ["#約束", "#互恵", "#信頼", "#誠実"],
+  },
+  {
+    id: "consensus",
+    label: "声をつなぐ調停者",
+    catch: "決める場に、皆の声を届ける",
+    desc: "影響を受ける人々が決定に参加し、声を反映できる価値観に共感する傾向があります。",
+    tags: ["#対話", "#参加", "#合意", "#共存"],
+  },
+];
+
 // ===== タイプ判定 =====
 function determineType(sc) {
   const A = sc.aDom >= sc.aSub ? "Dom" : "Sub";
@@ -265,10 +386,13 @@ function determineType(sc) {
 // ===== State =====
 let currentIndex  = 0;
 let currentResult = null;
+let quizMode = "standard";
+let storyRanking = [];
 const scores = { aDom: 0, aSub: 0, bEmo: 0, bSen: 0, cMer: 0, cInd: 0 };
 
 // ===== DOM =====
 const screenStart  = document.getElementById("screen-start");
+const screenStory  = document.getElementById("screen-story");
 const screenQuiz   = document.getElementById("screen-quiz");
 const screenResult = document.getElementById("screen-result");
 
@@ -277,8 +401,11 @@ const progressBar          = document.getElementById("progress-bar");
 const questionCountEl      = document.getElementById("question-count");
 const questionTextEl       = document.getElementById("question-text");
 const choicesEl            = document.getElementById("choices");
+const storyRankProgressEl  = document.getElementById("story-rank-progress");
 
 const resultSpriteEl       = document.getElementById("result-sprite");
+const resultLabelEl        = document.getElementById("result-label");
+const profileTitleEl       = document.getElementById("profile-title");
 const resultTypeEl         = document.getElementById("result-type");
 const resultCatchEl        = document.getElementById("result-catch");
 const resultDescEl         = document.getElementById("result-desc");
@@ -287,10 +414,23 @@ const compatBestTypeEl     = document.getElementById("compat-best-type");
 const compatBestReasonEl   = document.getElementById("compat-best-reason");
 const compatDangerTypeEl   = document.getElementById("compat-danger-type");
 const compatDangerReasonEl = document.getElementById("compat-danger-reason");
+const compatCardEl         = document.getElementById("compat-card");
+const storyRereadBtn       = document.getElementById("btn-story-reread");
+const storyUndoBtn         = document.getElementById("btn-story-undo");
+const homeBtn              = document.getElementById("btn-home");
+const storyResultsEl       = document.getElementById("story-results");
+const storyResultRankingEl = document.getElementById("story-result-ranking");
+const standingScoreEl      = document.getElementById("standing-score");
+const valuesScoreEl        = document.getElementById("values-score");
+const storyGroupResultEl   = document.getElementById("story-group-result");
+const storyEverydayEl      = document.getElementById("story-everyday");
+const storyEverydayValueEl = document.getElementById("story-everyday-value");
+const storyEverydayRoleEl  = document.getElementById("story-everyday-position");
+const storyValueTieNoteEl  = document.getElementById("story-value-tie-note");
 
 // ===== Screen =====
 function showScreen(el) {
-  [screenStart, screenQuiz, screenResult].forEach((s) => s.classList.remove("active"));
+  [screenStart, screenStory, screenQuiz, screenResult].forEach((s) => s.classList.remove("active"));
   el.classList.add("active");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -299,29 +439,87 @@ function showScreen(el) {
 function initQuiz() {
   currentIndex  = 0;
   currentResult = null;
+  quizMode = "standard";
   Object.keys(scores).forEach((k) => (scores[k] = 0));
+  storyRereadBtn.hidden = true;
+  storyUndoBtn.hidden = true;
+  storyRankProgressEl.hidden = true;
+  storyResultsEl.hidden = true;
+  showScreen(screenQuiz);
+  renderQuestion();
+}
+
+function initStoryQuiz() {
+  currentIndex  = 0;
+  currentResult = null;
+  quizMode = "story";
+  storyRanking = [];
+  document.getElementById("btn-story-rate").textContent = "読み終えて、順位づけを始める";
+  showScreen(screenStory);
+}
+
+function startStoryRatings() {
+  document.getElementById("btn-story-rate").textContent = "順位づけに戻る";
   showScreen(screenQuiz);
   renderQuestion();
 }
 
 function renderQuestion() {
-  const q   = questions[currentIndex];
-  const pct = (currentIndex / questions.length) * 100;
+  const isStory = quizMode === "story";
+  const count = isStory ? storyCharacters.length : questions.length;
+  const choices = isStory
+    ? storyCharacters
+        .filter((character) => !storyRanking.includes(character.id))
+        .map((character) => ({
+          label: `${character.name}（${character.role}）`,
+          characterId: character.id,
+        }))
+    : questions[currentIndex].choices;
 
+  storyRankProgressEl.hidden = !isStory;
+  storyRereadBtn.hidden = !isStory;
+  storyUndoBtn.hidden = !isStory || storyRanking.length === 0;
+  storyRankProgressEl.innerHTML = "";
+  storyRanking.forEach((characterId, index) => {
+    const character = storyCharacters.find((item) => item.id === characterId);
+    const item = document.createElement("li");
+    item.textContent = `${index + 1}位　${character.name}`;
+    storyRankProgressEl.appendChild(item);
+  });
+
+  const pct = (isStory ? storyRanking.length : currentIndex) / count * 100;
   progressBar.style.width     = pct + "%";
-  questionCountEl.textContent = `Q${currentIndex + 1} / ${questions.length}`;
-  questionTextEl.textContent  = q.text;
+  questionCountEl.textContent = isStory
+    ? `順位づけ ${storyRanking.length + 1} / ${count}`
+    : `Q${currentIndex + 1} / ${count}`;
+  questionTextEl.textContent = isStory
+    ? storyRanking.length === count - 1
+      ? "最後に残った人物が6位です。順位を確定してください。"
+      : `${storyRanking.length + 1}位にしたい人物を選んでください。`
+    : questions[currentIndex].text;
+  storyRereadBtn.disabled = false;
 
   choicesEl.innerHTML = "";
-  q.choices.forEach((c) => {
+  choices.forEach((c) => {
     const btn = document.createElement("button");
     btn.className   = "choice-btn";
     btn.textContent = c.label;
     btn.addEventListener("click", () => {
-      // 連打防止
       choicesEl.querySelectorAll(".choice-btn").forEach((b) => (b.disabled = true));
+      storyRereadBtn.disabled = true;
       btn.classList.add("selected");
-      setTimeout(() => selectChoice(c.scores), 260);
+      if (isStory) {
+        storyRanking.push(c.characterId);
+        currentIndex = storyRanking.length;
+        if (storyRanking.length === storyCharacters.length) {
+          progressBar.style.width = "100%";
+          setTimeout(showStoryResult, 260);
+        } else {
+          renderQuestion();
+        }
+      } else {
+        setTimeout(() => selectChoice(c.scores), 260);
+      }
     });
     choicesEl.appendChild(btn);
   });
@@ -342,8 +540,15 @@ function selectChoice(choiceScores) {
 function showResult() {
   currentResult = determineType(scores);
 
+  storyEverydayEl.hidden = true;
+  storyResultsEl.hidden = true;
   resultSpriteEl.src = currentResult.sprite;
   resultSpriteEl.alt = currentResult.label;
+  resultSpriteEl.hidden = false;
+  compatCardEl.hidden = false;
+  homeBtn.hidden = true;
+  resultLabelEl.textContent = "あなたの隠れ性癖タイプは";
+  profileTitleEl.textContent = "心理プロフィール";
   resultTypeEl.textContent  = currentResult.label;
   resultCatchEl.textContent = `"${currentResult.catch}"`;
   resultDescEl.textContent  = currentResult.desc;
@@ -367,9 +572,140 @@ function showResult() {
   showScreen(screenResult);
 }
 
+function determineStoryType() {
+  const ranked = storyRanking.map((characterId, index) => {
+    const character = storyCharacters.find((item) => item.id === characterId);
+    return { character, rank: index + 1, points: storyCharacters.length - index };
+  });
+  const groupScores = { standing: 0, values: 0 };
+  ranked.forEach(({ character, points }) => {
+    groupScores[character.group] += points;
+  });
+  const valueRanked = ranked
+    .map((item) => ({
+      ...item,
+      valuePoints: item.character.group === "standing" ? 7 - item.points : item.points,
+    }))
+    .sort((a, b) => b.valuePoints - a.valuePoints || b.points - a.points)
+    .map((item, index) => ({ ...item, valueRank: index + 1 }));
+
+  return {
+    ranked,
+    valueRanked,
+    primary: valueRanked[0],
+    secondary: valueRanked[1],
+    leastResonant: valueRanked[valueRanked.length - 1],
+    groupScores,
+  };
+}
+
+function showStoryResult() {
+  const storyResult = determineStoryType();
+  const primaryType = storyTypes.find((type) => type.id === storyResult.primary.character.valueId);
+  if (!primaryType) throw new Error("Story ranking references an unknown value type.");
+  currentResult = primaryType;
+
+  const standingScore = storyResult.groupScores.standing;
+  const valuesScore = storyResult.groupScores.values;
+  const groupDifference = Math.abs(standingScore - valuesScore);
+  const standingPreferred = standingScore > valuesScore;
+  const preferredGroup = standingPreferred ? "立場を守る選択" : "価値観に沿う選択";
+  const groupTitle = standingPreferred ? "立場維持寄り" : "価値観優先寄り";
+  const groupStrength = groupDifference >= 9
+    ? "大きく"
+    : groupDifference >= 5
+      ? "比較的"
+      : "わずかに";
+  const groupResult =
+    `立場を守る選択は${standingScore}点、価値観に沿う選択は${valuesScore}点です。` +
+    `「${preferredGroup}」をした人物が、もう一方より順位点で${groupDifference}点高く、` +
+    `今回の順位では${groupStrength}上位に並びました。`;
+  const valueRankingHasTies = storyResult.valueRanked.some((item, index, list) =>
+    index > 0 && item.valuePoints === list[index - 1].valuePoints
+  );
+  const everydayGroupDescription = standingPreferred
+    ? "親しいグループでは、場を安定させるために調整役や責任を引き受ける立場になりがちではありませんか？"
+    : "親しいグループでは、立場が変わる不安があっても、自分や仲間の意見を伝える役回りになりがちではありませんか？";
+  const groupSummary = standingPreferred
+    ? "親しい人たちの間では、役割を引き受けたり、関係の安定を優先したりすることがあるかもしれません。"
+    : "親しい人たちの間でも、納得できないことに異議を唱えたり、周囲の声を代弁したりすることがあるかもしれません。";
+
+  resultSpriteEl.hidden = true;
+  compatCardEl.hidden = true;
+  homeBtn.hidden = false;
+  storyEverydayEl.hidden = false;
+  storyResultsEl.hidden = false;
+  resultLabelEl.textContent = "物語から見える価値観";
+  profileTitleEl.textContent = "診断結果の読み解き";
+  resultTypeEl.textContent = `${currentResult.label}・${groupTitle}`;
+  resultCatchEl.textContent =
+    `${storyResult.primary.character.everydayLabel}を主軸に、${storyResult.secondary.character.everydayLabel}も重視`;
+  resultDescEl.textContent =
+    `${currentResult.desc} 今回は「${storyResult.primary.character.everydayLabel}」を中心に、「${storyResult.secondary.character.everydayLabel}」も大切にする傾向が表れています。${groupSummary}これは物語上の行動に対する相対評価から作った、娯楽用の見立てです。`;
+  storyValueTieNoteEl.hidden = !valueRankingHasTies;
+  storyEverydayValueEl.textContent = storyResult.primary.character.everydayPrompt;
+  storyEverydayRoleEl.textContent = everydayGroupDescription;
+
+  resultTagsEl.innerHTML = "";
+  [...currentResult.tags, `次点：${storyResult.secondary.character.everydayLabel}`].forEach((tag) => {
+    const span = document.createElement("span");
+    span.className = "tag";
+    span.textContent = tag;
+    resultTagsEl.appendChild(span);
+  });
+
+  storyResultRankingEl.innerHTML = "";
+  storyResult.valueRanked.forEach(({ character, valueRank, valuePoints, rank, points }) => {
+    const item = document.createElement("li");
+    const heading = document.createElement("strong");
+    const detail = document.createElement("span");
+    const group = document.createElement("small");
+
+    heading.textContent = `${valueRank}位　${character.valueLabel}（${valuePoints}点）`;
+    detail.textContent =
+      `${character.name}（人物順位 ${rank}位）— 日常では「${character.everydayLabel}」：${character.valueDescription}`;
+    group.textContent = character.group === "standing"
+      ? "立場を守る選択をした人物"
+      : "価値観に沿う選択をした人物";
+    item.append(heading, detail, group);
+    storyResultRankingEl.appendChild(item);
+  });
+
+  standingScoreEl.textContent = `${standingScore}点`;
+  valuesScoreEl.textContent = `${valuesScore}点`;
+  storyGroupResultEl.textContent = groupResult;
+
+  showScreen(screenResult);
+}
+
 // ===== Share =====
 function shareResult() {
   if (!currentResult) return;
+  if (quizMode === "story") {
+    const storyResult = determineStoryType();
+    const groupPreference = storyResult.groupScores.standing > storyResult.groupScores.values
+      ? "立場を守る選択に共感"
+      : "価値観に沿う選択に共感";
+    const text =
+      `【物語から見る価値観テスト】\n` +
+      `私が最も共感した価値観は「${storyResult.primary.character.valueLabel}」\n` +
+      `次点：「${storyResult.secondary.character.valueLabel}」\n` +
+      `${groupPreference}\n\n` +
+      `${location.href}\n` +
+      `#価値観テスト`;
+
+    if (navigator.share) {
+      navigator.share({ title: "物語から見る価値観テスト", text }).catch(() => {});
+    } else {
+      window.open(
+        "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text),
+        "_blank",
+        "noopener,noreferrer"
+      );
+    }
+    return;
+  }
+
   const best = typeMap[currentResult.compat.best.typeId];
   const text =
     `【隠れ性癖診断】\n` +
@@ -392,7 +728,18 @@ function shareResult() {
 
 // ===== Events =====
 document.getElementById("btn-start").addEventListener("click", initQuiz);
-document.getElementById("btn-retry").addEventListener("click", initQuiz);
+document.getElementById("btn-story-start").addEventListener("click", initStoryQuiz);
+document.getElementById("btn-story-rate").addEventListener("click", startStoryRatings);
+storyRereadBtn.addEventListener("click", () => showScreen(screenStory));
+storyUndoBtn.addEventListener("click", () => {
+  storyRanking.pop();
+  currentIndex = storyRanking.length;
+  renderQuestion();
+});
+homeBtn.addEventListener("click", () => showScreen(screenStart));
+document.getElementById("btn-retry").addEventListener("click", () => {
+  quizMode === "story" ? initStoryQuiz() : initQuiz();
+});
 document.getElementById("btn-share").addEventListener("click", shareResult);
 
 // init
